@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://dy08eqd8tqtm2"]
+
+[node name="Spawn" type="Node2D" groups=["Spawn"]]

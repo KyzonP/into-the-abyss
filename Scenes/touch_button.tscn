@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bjk4j4wq4hpks"]
+
+[ext_resource type="Texture2D" uid="uid://cwq4g45aylv2f" path="res://Assets/UI/TouchJoystickBack.png" id="1_jrder"]
+
+[node name="touch_button" type="TouchScreenButton"]
+texture_normal = ExtResource("1_jrder")

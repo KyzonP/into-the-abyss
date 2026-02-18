@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://81aaaa60vt3f"]
+
+[ext_resource type="Texture2D" uid="uid://cwq4g45aylv2f" path="res://Assets/UI/TouchJoystickBack.png" id="1_kmajj"]
+[ext_resource type="Texture2D" uid="uid://iytrcpytbugs" path="res://Assets/UI/TouchJoystickFront.png" id="2_yi0di"]
+[ext_resource type="Script" uid="uid://cst3tf5gl3yny" path="res://Scripts/UI/joy_stick.gd" id="3_yi0di"]
+
+[node name="TouchJoystick" type="Node2D"]
+
+[node name="JoyBase" type="Sprite2D" parent="."]
+texture = ExtResource("1_kmajj")
+
+[node name="JoyStick" type="Sprite2D" parent="."]
+texture = ExtResource("2_yi0di")
+script = ExtResource("3_yi0di")

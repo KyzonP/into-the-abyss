@@ -1,0 +1,146 @@
+[gd_scene load_steps=10 format=3 uid="uid://ckjyw5o5j36gu"]
+
+[ext_resource type="Script" uid="uid://cidxems5tnq71" path="res://Scripts/river_bank.gd" id="1_e4ytu"]
+[ext_resource type="Texture2D" uid="uid://dnjg7b2u1mbpj" path="res://Assets/Terrain/Placeholder/Levels/Level5.png" id="2_t5eew"]
+[ext_resource type="Texture2D" uid="uid://ck3nu05nphds2" path="res://Assets/Terrain/BackPlaceholder.png" id="3_4m1x0"]
+[ext_resource type="Texture2D" uid="uid://bh8mylmy4rgcc" path="res://Assets/Terrain/Shadow/5Edge.png" id="3_t5eew"]
+[ext_resource type="Material" uid="uid://chkn6wn5xoke5" path="res://Materials/blood.tres" id="4_t5eew"]
+[ext_resource type="PackedScene" uid="uid://cbplnts0o5yx" path="res://Prefabs/bridge.tscn" id="5_e4ytu"]
+[ext_resource type="PackedScene" uid="uid://dy08eqd8tqtm2" path="res://Prefabs/spawn.tscn" id="6_l4evw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i6g32"]
+size = Vector2(20, 2880)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1l0tm"]
+size = Vector2(20, 2880)
+
+[node name="Level1" type="Area2D" groups=["Bank", "Move"]]
+collision_layer = 2
+script = ExtResource("1_e4ytu")
+
+[node name="Terrain" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(0, -1200)
+texture = ExtResource("2_t5eew")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(0, -1200)
+texture = ExtResource("3_t5eew")
+
+[node name="Back" type="Sprite2D" parent="."]
+z_index = -3
+material = ExtResource("4_t5eew")
+position = Vector2(0, -1200)
+texture = ExtResource("3_4m1x0")
+
+[node name="LeftEdge" type="CollisionShape2D" parent="."]
+position = Vector2(-310, -1200)
+shape = SubResource("RectangleShape2D_i6g32")
+
+[node name="RightEdge" type="CollisionShape2D" parent="."]
+position = Vector2(310, -1200)
+shape = SubResource("RectangleShape2D_1l0tm")
+
+[node name="TopLeft" type="CollisionPolygon2D" parent="."]
+position = Vector2(89, 127)
+polygon = PackedVector2Array(-389, -2717, -164, -2757, -164, -2767, -389, -2767)
+
+[node name="BottomLeft" type="CollisionPolygon2D" parent="."]
+position = Vector2(216, 3844)
+polygon = PackedVector2Array(-516, -3604, -291, -3604, -291, -3614, -516, -3654)
+
+[node name="TopRight" type="CollisionPolygon2D" parent="."]
+position = Vector2(89, 127)
+polygon = PackedVector2Array(211, -2717, -14, -2757, -14, -2767, 211, -2767)
+
+[node name="BottomRight" type="CollisionPolygon2D" parent="."]
+position = Vector2(89, 2957)
+polygon = PackedVector2Array(211, -2717, -14, -2717, -14, -2727, 211, -2767)
+
+[node name="Bridge" parent="." instance=ExtResource("5_e4ytu")]
+position = Vector2(-7, -2640)
+
+[node name="Left1" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-320, 240, -320, -2640, -300, -2640, -300, -2590, -75, -2630, -75, -2380, -256, -2320, -256, -656, -257, -80, -75, -20, -75, 230, -300, 190, -300, 240)
+
+[node name="Right1" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(320, 240, 320, -2640, 300, -2640, 300, -2590, 75, -2630, 75, -2380, 256, -2320, 256, -656, 257, -80, 75, -20, 75, 230, 300, 190, 300, 240)
+
+[node name="Island" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-32, -2256, 32, -2256, 128, -2192, 128, -1615, 65, -1579, 64, -1552, 64, -821, 128, -784, 128, -208, 32, -144, -31, -144, -128, -208, -128, -784, -64, -821, -65, -1579, -128, -1615, -128, -2192)
+
+[node name="Spawn" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(0, -100)
+
+[node name="Spawn2" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(150, -196)
+
+[node name="Spawn3" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(228, -286)
+
+[node name="Spawn4" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(175, -400)
+
+[node name="Spawn5" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(146, -497)
+
+[node name="Spawn6" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(200, -600)
+
+[node name="Spawn7" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(235, -699)
+
+[node name="Spawn8" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(176, -802)
+
+[node name="Spawn9" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(103, -899)
+
+[node name="Spawn10" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(100, -1000)
+
+[node name="Spawn11" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(125, -1100)
+
+[node name="Spawn12" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(150, -1200)
+
+[node name="Spawn13" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(-150, -1300)
+
+[node name="Spawn14" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(-125, -1400)
+
+[node name="Spawn15" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(-100, -1500)
+
+[node name="Spawn16" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(-174, -1572)
+
+[node name="Spawn17" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(-234, -1704)
+
+[node name="Spawn18" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(-195, -1799)
+
+[node name="Spawn19" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(-149, -1899)
+
+[node name="Spawn20" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(-204, -2009)
+
+[node name="Spawn21" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(-239, -2110)
+
+[node name="Spawn22" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(-193, -2201)
+
+[node name="Spawn23" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(-148, -2303)
+
+[node name="Spawn24" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(1, -2399)
+
+[node name="Spawn25" parent="." instance=ExtResource("6_l4evw")]
+position = Vector2(2, -2499)

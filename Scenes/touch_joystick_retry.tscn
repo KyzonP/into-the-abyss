@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://cwf37fb3ocq87"]
+
+[ext_resource type="Texture2D" uid="uid://cwq4g45aylv2f" path="res://Assets/UI/TouchJoystickBack.png" id="1_hfqbd"]
+[ext_resource type="Texture2D" uid="uid://iytrcpytbugs" path="res://Assets/UI/TouchJoystickFront.png" id="2_o5k64"]
+[ext_resource type="Script" uid="uid://chl2na2qhrtfg" path="res://Scripts/UI/joy_stick_retry.gd" id="2_qdvam"]
+
+[node name="TouchJoystick" type="Node2D"]
+
+[node name="JoyBase" type="Sprite2D" parent="."]
+position = Vector2(60, 60)
+texture = ExtResource("1_hfqbd")
+
+[node name="JoyStick" type="TouchScreenButton" parent="."]
+texture_normal = ExtResource("2_o5k64")
+texture_pressed = ExtResource("2_o5k64")
+script = ExtResource("2_qdvam")
+
+[connection signal="pressed" from="JoyStick" to="JoyStick" method="_on_pressed"]
+[connection signal="released" from="JoyStick" to="JoyStick" method="_on_released"]

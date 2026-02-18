@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bhadpfha47b7m"
+path="res://.godot/imported/Charge.wav-f6b1ff669c40346aec12617e8677a5b4.sample"
+
+[deps]
+
+source_file="res://Audio/Sound Effects/Charge.wav"
+dest_files=["res://.godot/imported/Charge.wav-f6b1ff669c40346aec12617e8677a5b4.sample"]
+
+[params]
+
+force/8_bit=true
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,116 @@
+[gd_scene load_steps=17 format=3 uid="uid://d3nwgnrh5wmvx"]
+
+[ext_resource type="Script" uid="uid://dhlpceaj7b3c8" path="res://Scripts/fuel_tank.gd" id="1_77n10"]
+[ext_resource type="Texture2D" uid="uid://b3uyvdk37msvx" path="res://Assets/Objects/Final/Fuel.png" id="2_oprcl"]
+[ext_resource type="Texture2D" uid="uid://b5kacjpt2lu50" path="res://Assets/Objects/Final/FuelShadow.png" id="3_kh2v7"]
+[ext_resource type="Material" uid="uid://mfy3x43ea2ne" path="res://Assets/Particles/explosionParticle.tres" id="4_oprcl"]
+[ext_resource type="Texture2D" uid="uid://dojbfxho8b702" path="res://Assets/Particles/Explosion.png" id="5_mfj0i"]
+[ext_resource type="AudioStream" uid="uid://dnfa3cpctcyjb" path="res://Audio/Sound Effects/SmallExplosion.wav" id="6_mfj0i"]
+[ext_resource type="AudioStream" uid="uid://bhadpfha47b7m" path="res://Audio/Sound Effects/Charge.wav" id="7_w6fyr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wowpa"]
+size = Vector2(28, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mfj0i"]
+atlas = ExtResource("2_oprcl")
+region = Rect2(0, 0, 34, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w6fyr"]
+atlas = ExtResource("2_oprcl")
+region = Rect2(34, 0, 34, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pe1k6"]
+atlas = ExtResource("2_oprcl")
+region = Rect2(68, 0, 34, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wx0r8"]
+atlas = ExtResource("2_oprcl")
+region = Rect2(102, 0, 34, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ps0la"]
+atlas = ExtResource("2_oprcl")
+region = Rect2(136, 0, 34, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4mu5"]
+atlas = ExtResource("2_oprcl")
+region = Rect2(170, 0, 34, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_igtux"]
+atlas = ExtResource("2_oprcl")
+region = Rect2(204, 0, 34, 34)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_msc1a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mfj0i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w6fyr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pe1k6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wx0r8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ps0la")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4mu5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_igtux")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="FuelTank" type="Area2D" groups=["Enemy"]]
+collision_layer = 16
+script = ExtResource("1_77n10")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6.5)
+shape = SubResource("RectangleShape2D_wowpa")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -7)
+sprite_frames = SubResource("SpriteFrames_msc1a")
+autoplay = "default"
+
+[node name="Shadow" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+z_index = -1
+position = Vector2(0, 16)
+texture = ExtResource("3_kh2v7")
+
+[node name="Explosion" type="CPUParticles2D" parent="."]
+material = ExtResource("4_oprcl")
+position = Vector2(0, -7.48)
+emitting = false
+amount = 4
+texture = ExtResource("5_mfj0i")
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+emission_shape = 1
+emission_sphere_radius = 15.0
+gravity = Vector2(0, 0)
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Explosion2" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_mfj0i")
+volume_db = -15.0
+pitch_scale = 0.75
+max_distance = 300.0
+
+[node name="Charge" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_w6fyr")
+volume_db = -10.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

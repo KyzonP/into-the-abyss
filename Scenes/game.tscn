@@ -1,0 +1,605 @@
+[gd_scene load_steps=58 format=3 uid="uid://bm37lraawbakl"]
+
+[ext_resource type="Script" uid="uid://d0472eb7kmygh" path="res://Scripts/game.gd" id="1_ebmjs"]
+[ext_resource type="Script" uid="uid://dvseu1xygtmqd" path="res://Scripts/player.gd" id="2_qxrlw"]
+[ext_resource type="Texture2D" uid="uid://dldct3pomhilp" path="res://Assets/Objects/Final/PlayerFinal.png" id="3_h4fw4"]
+[ext_resource type="Texture2D" uid="uid://3esnsbndp4y7" path="res://Assets/Objects/Final/PlayerWings.png" id="3_ldgsr"]
+[ext_resource type="Texture2D" uid="uid://2dq256f1jjxp" path="res://Assets/Objects/Final/PlayerShadow.png" id="3_o5yvi"]
+[ext_resource type="PackedScene" uid="uid://d3nwgnrh5wmvx" path="res://Prefabs/fuel_tank.tscn" id="5_v158k"]
+[ext_resource type="FontFile" uid="uid://b374id4xcupdv" path="res://Fonts/PrStart.ttf" id="5_wowpa"]
+[ext_resource type="Material" uid="uid://mfy3x43ea2ne" path="res://Assets/Particles/explosionParticle.tres" id="6_85qyi"]
+[ext_resource type="PackedScene" uid="uid://di41daa5vujec" path="res://Prefabs/enemy.tscn" id="6_h4fw4"]
+[ext_resource type="PackedScene" uid="uid://cwf37fb3ocq87" path="res://Scenes/touch_joystick_retry.tscn" id="7_1l0tm"]
+[ext_resource type="PackedScene" uid="uid://bjk4j4wq4hpks" path="res://Scenes/touch_button.tscn" id="7_h4fw4"]
+[ext_resource type="Texture2D" uid="uid://dojbfxho8b702" path="res://Assets/Particles/Explosion.png" id="7_iivbl"]
+[ext_resource type="PackedScene" uid="uid://cxoj6y0cyepw8" path="res://Prefabs/level.tscn" id="7_v158k"]
+[ext_resource type="AudioStream" uid="uid://dnfa3cpctcyjb" path="res://Audio/Sound Effects/SmallExplosion.wav" id="8_mg4q0"]
+[ext_resource type="AudioStream" uid="uid://dc6o3jwbidhng" path="res://Audio/Sound Effects/WingPlayer.wav" id="9_vm72l"]
+[ext_resource type="AudioStream" uid="uid://cqk33dvhsxxnd" path="res://Audio/Sound Effects/Shoot.wav" id="10_22asu"]
+[ext_resource type="Texture2D" uid="uid://275sa3xk5au5" path="res://Assets/UI/UI.png" id="12_rku1e"]
+[ext_resource type="Texture2D" uid="uid://cqtlccrigwcmn" path="res://Assets/UI/FuelBarUnder.png" id="13_nb51f"]
+[ext_resource type="Script" uid="uid://bik1hvbn4cclq" path="res://Scripts/UI/fadeOut.gd" id="13_nnt18"]
+[ext_resource type="Texture2D" uid="uid://kks6n1cmjfss" path="res://Assets/UI/FuelBarOver.png" id="14_nnt18"]
+[ext_resource type="Texture2D" uid="uid://escyjc2d2rud" path="res://Assets/UI/FuelBarProgress.png" id="15_ewbju"]
+[ext_resource type="Texture2D" uid="uid://4syktc4wnk1p" path="res://Assets/UI/DesktopControls.png" id="18_exi56"]
+[ext_resource type="Script" uid="uid://ct3fc8p0jil4m" path="res://Scripts/UI/lives_anim.gd" id="19_7nbq1"]
+[ext_resource type="Texture2D" uid="uid://cq20hrfp5r360" path="res://Assets/Objects/Final/Lives.png" id="19_iivbl"]
+[ext_resource type="AudioStream" uid="uid://cyp8om4lgymnx" path="res://Audio/Sound Effects/LifeUsed.wav" id="22_7t8sx"]
+[ext_resource type="AudioStream" uid="uid://bjk2eua2ships" path="res://Audio/Music/soundtrack.wav" id="26_fkdbe"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ebmjs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8m3t6"]
+atlas = ExtResource("3_o5yvi")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ese38"]
+atlas = ExtResource("3_o5yvi")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oeip8"]
+atlas = ExtResource("3_o5yvi")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xe308"]
+atlas = ExtResource("3_o5yvi")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d3cha"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8m3t6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ese38")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oeip8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xe308")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ldgsr"]
+atlas = ExtResource("3_h4fw4")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o5yvi"]
+atlas = ExtResource("3_h4fw4")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rku1e"]
+atlas = ExtResource("3_h4fw4")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rfjv2"]
+atlas = ExtResource("3_h4fw4")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1phco"]
+atlas = ExtResource("3_h4fw4")
+region = Rect2(352, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nb51f"]
+atlas = ExtResource("3_h4fw4")
+region = Rect2(352, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nnt18"]
+atlas = ExtResource("3_h4fw4")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ewbju"]
+atlas = ExtResource("3_h4fw4")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85qyi"]
+atlas = ExtResource("3_h4fw4")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iivbl"]
+atlas = ExtResource("3_h4fw4")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7nbq1"]
+atlas = ExtResource("3_h4fw4")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_exi56"]
+atlas = ExtResource("3_h4fw4")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7t8sx"]
+atlas = ExtResource("3_h4fw4")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mg4q0"]
+atlas = ExtResource("3_h4fw4")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vm72l"]
+atlas = ExtResource("3_h4fw4")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_22asu"]
+atlas = ExtResource("3_h4fw4")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkdbe"]
+atlas = ExtResource("3_h4fw4")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_81klo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ldgsr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o5yvi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rku1e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rfjv2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1phco")
+}],
+"loop": false,
+"name": &"left",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nb51f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nnt18")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ewbju")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85qyi")
+}],
+"loop": false,
+"name": &"leftReverse",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iivbl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7nbq1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_exi56")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7t8sx")
+}],
+"loop": false,
+"name": &"right",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mg4q0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vm72l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_22asu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkdbe")
+}],
+"loop": false,
+"name": &"rightReverse",
+"speed": 8.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_81klo"]
+atlas = ExtResource("3_ldgsr")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tgy6u"]
+atlas = ExtResource("3_ldgsr")
+region = Rect2(33, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cwurv"]
+atlas = ExtResource("3_ldgsr")
+region = Rect2(66, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mucmn"]
+atlas = ExtResource("3_ldgsr")
+region = Rect2(99, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8m3t6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_81klo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tgy6u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cwurv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mucmn")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wrm1d"]
+size = Vector2(20, 7200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h4fw4"]
+size = Vector2(680, 20)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_ebmjs")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["Player"]]
+z_index = 4
+position = Vector2(0, 250)
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("2_qxrlw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("CapsuleShape2D_ebmjs")
+
+[node name="Shadow" type="AnimatedSprite2D" parent="Player"]
+position = Vector2(0, 16)
+sprite_frames = SubResource("SpriteFrames_d3cha")
+autoplay = "default"
+
+[node name="Body" type="AnimatedSprite2D" parent="Player"]
+sprite_frames = SubResource("SpriteFrames_81klo")
+animation = &"rightReverse"
+autoplay = "default"
+
+[node name="Wings" type="AnimatedSprite2D" parent="Player"]
+sprite_frames = SubResource("SpriteFrames_8m3t6")
+autoplay = "default"
+
+[node name="Explosion" type="CPUParticles2D" parent="Player"]
+material = ExtResource("6_85qyi")
+emitting = false
+amount = 4
+texture = ExtResource("7_iivbl")
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(1, 8)
+gravity = Vector2(0, 0)
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Explosion2" type="AudioStreamPlayer2D" parent="Player"]
+stream = ExtResource("8_mg4q0")
+volume_db = -25.0
+pitch_scale = 0.75
+
+[node name="Wings2" type="AudioStreamPlayer2D" parent="Player"]
+stream = ExtResource("9_vm72l")
+volume_db = -10.0
+
+[node name="AudioListener2D" type="AudioListener2D" parent="Player"]
+
+[node name="Shoot" type="AudioStreamPlayer2D" parent="Player"]
+stream = ExtResource("10_22asu")
+volume_db = -30.0
+pitch_scale = 1.7
+max_distance = 200.0
+
+[node name="Level2" parent="." instance=ExtResource("7_v158k")]
+position = Vector2(0, -2880)
+
+[node name="Level1" parent="." instance=ExtResource("7_v158k")]
+dontSpawn = true
+
+[node name="FuelTank3" parent="Level1" instance=ExtResource("5_v158k")]
+position = Vector2(93, -1601)
+
+[node name="FuelTank2" parent="Level1" instance=ExtResource("5_v158k")]
+position = Vector2(-85, -925)
+
+[node name="FuelTank" parent="Level1" instance=ExtResource("5_v158k")]
+position = Vector2(0, -350)
+
+[node name="Enemy" parent="Level1" instance=ExtResource("6_h4fw4")]
+position = Vector2(124, -553)
+
+[node name="Enemy2" parent="Level1" instance=ExtResource("6_h4fw4")]
+position = Vector2(1, -652)
+
+[node name="Enemy3" parent="Level1" instance=ExtResource("6_h4fw4")]
+position = Vector2(-2, -1109)
+
+[node name="Enemy4" parent="Level1" instance=ExtResource("6_h4fw4")]
+position = Vector2(107, -1378)
+
+[node name="Enemy5" parent="Level1" instance=ExtResource("6_h4fw4")]
+position = Vector2(-117, -1745)
+
+[node name="Enemy6" parent="Level1" instance=ExtResource("6_h4fw4")]
+position = Vector2(-3, -1980)
+
+[node name="Enemy7" parent="Level1" instance=ExtResource("6_h4fw4")]
+position = Vector2(127, -2266)
+
+[node name="Level0" parent="." instance=ExtResource("7_v158k")]
+position = Vector2(0, 2880)
+dontSpawn = true
+noBridge = true
+
+[node name="Boundary" type="Area2D" parent="." groups=["Edge"]]
+collision_layer = 2
+collision_mask = 0
+
+[node name="LeftEdge" type="CollisionShape2D" parent="Boundary"]
+position = Vector2(-330, -2640)
+shape = SubResource("RectangleShape2D_wrm1d")
+
+[node name="RightEdge" type="CollisionShape2D" parent="Boundary"]
+position = Vector2(330, -1938)
+shape = SubResource("RectangleShape2D_wrm1d")
+
+[node name="BulletBoundary" type="Area2D" parent="." groups=["Edge"]]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="BulletBoundary"]
+position = Vector2(0, -260)
+shape = SubResource("RectangleShape2D_h4fw4")
+
+[node name="Lives" type="RichTextLabel" parent="."]
+z_index = 3
+offset_left = -301.0
+offset_top = -231.0
+offset_right = -141.0
+offset_bottom = -191.0
+theme_override_fonts/normal_font = ExtResource("5_wowpa")
+text = "Lives: "
+
+[node name="Game Over" type="RichTextLabel" parent="."]
+visible = false
+z_index = 3
+offset_left = -301.0
+offset_top = -142.0
+offset_right = 300.0
+theme_override_fonts/normal_font = ExtResource("5_wowpa")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[center]Game Over!"
+
+[node name="Restart" type="RichTextLabel" parent="."]
+visible = false
+z_index = 3
+offset_left = -301.0
+offset_top = -2.0
+offset_right = 300.0
+offset_bottom = 171.0
+theme_override_fonts/normal_font = ExtResource("5_wowpa")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[center]Press any key to restart!"
+
+[node name="Score" type="RichTextLabel" parent="."]
+z_index = 3
+offset_left = -155.0
+offset_top = 183.065
+offset_right = 148.0
+offset_bottom = 223.065
+theme_override_fonts/normal_font = ExtResource("5_wowpa")
+text = "Score: 0"
+
+[node name="Fuel" type="RichTextLabel" parent="."]
+visible = false
+z_index = 3
+offset_left = -134.93
+offset_top = 155.0
+offset_right = 175.07
+offset_bottom = 194.99997
+theme_override_fonts/normal_font = ExtResource("5_wowpa")
+text = "Fuel:"
+
+[node name="FuelBar" type="TextureProgressBar" parent="."]
+z_index = 3
+offset_left = -174.0
+offset_top = 146.0
+offset_right = 174.0
+offset_bottom = 186.0
+texture_under = ExtResource("13_nb51f")
+texture_over = ExtResource("14_nnt18")
+texture_progress = ExtResource("15_ewbju")
+
+[node name="LevelText" type="RichTextLabel" parent="."]
+z_index = 3
+offset_left = -340.0
+offset_top = -233.0
+offset_right = 340.0
+offset_bottom = -193.0
+theme_override_fonts/normal_font = ExtResource("5_wowpa")
+bbcode_enabled = true
+text = "[center]Level 1[/center]"
+script = ExtResource("13_nnt18")
+waitTimeMax = 3.0
+minA = 0.25
+
+[node name="HighScore" type="RichTextLabel" parent="."]
+z_index = 3
+offset_left = -155.0
+offset_top = 203.93
+offset_right = 155.0
+offset_bottom = 243.93
+theme_override_fonts/normal_font = ExtResource("5_wowpa")
+text = "High Score: 0"
+
+[node name="touch_button" parent="." instance=ExtResource("7_h4fw4")]
+z_index = 3
+position = Vector2(145, 100)
+
+[node name="TouchJoystick" parent="." instance=ExtResource("7_1l0tm")]
+z_index = 3
+position = Vector2(-265, 100)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(0, 164)
+texture = ExtResource("12_rku1e")
+
+[node name="Move" type="RichTextLabel" parent="Sprite2D"]
+z_index = 3
+offset_left = -288.0
+offset_top = -62.0
+offset_right = -192.0
+offset_bottom = -44.0
+theme_override_fonts/normal_font = ExtResource("5_wowpa")
+bbcode_enabled = true
+text = "[center]MOVE[/center]"
+
+[node name="Move2" type="RichTextLabel" parent="Sprite2D"]
+z_index = 3
+offset_left = 192.0
+offset_top = -62.0
+offset_right = 288.0
+offset_bottom = -44.0
+theme_override_fonts/normal_font = ExtResource("5_wowpa")
+bbcode_enabled = true
+text = "[center]FIRE[/center]"
+
+[node name="Keyboard" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(0, 180)
+texture = ExtResource("18_exi56")
+
+[node name="J" type="RichTextLabel" parent="Keyboard"]
+z_index = 3
+offset_left = 200.0
+offset_top = -26.0
+offset_right = 218.0
+offset_bottom = -6.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_wowpa")
+text = "J"
+
+[node name="K" type="RichTextLabel" parent="Keyboard"]
+z_index = 3
+offset_left = 235.0
+offset_top = -26.0
+offset_right = 253.0
+offset_bottom = -6.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_wowpa")
+text = "K"
+
+[node name="L" type="RichTextLabel" parent="Keyboard"]
+z_index = 3
+offset_left = 268.0
+offset_top = -26.0
+offset_right = 286.0
+offset_bottom = -6.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_wowpa")
+text = "L"
+
+[node name="X" type="RichTextLabel" parent="Keyboard"]
+z_index = 3
+offset_left = 234.0
+offset_top = 5.0
+offset_right = 252.0
+offset_bottom = 25.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_wowpa")
+text = "X"
+
+[node name="J2" type="RichTextLabel" parent="Keyboard"]
+z_index = 3
+offset_left = -282.0
+offset_top = 5.0
+offset_right = -264.0
+offset_bottom = 25.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_wowpa")
+text = "A"
+
+[node name="K2" type="RichTextLabel" parent="Keyboard"]
+z_index = 3
+offset_left = -248.0
+offset_top = -26.0
+offset_right = -230.0
+offset_bottom = -6.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_wowpa")
+text = "W"
+
+[node name="L2" type="RichTextLabel" parent="Keyboard"]
+z_index = 3
+offset_left = -213.0
+offset_top = 5.0
+offset_right = -195.0
+offset_bottom = 25.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_wowpa")
+text = "D"
+
+[node name="X2" type="RichTextLabel" parent="Keyboard"]
+z_index = 3
+offset_left = -247.0
+offset_top = 5.0
+offset_right = -229.0
+offset_bottom = 25.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_wowpa")
+text = "S"
+
+[node name="LivesAnim" type="Node2D" parent="."]
+script = ExtResource("19_7nbq1")
+
+[node name="1" type="Sprite2D" parent="LivesAnim"]
+position = Vector2(-190, -220)
+texture = ExtResource("19_iivbl")
+
+[node name="2" type="Sprite2D" parent="LivesAnim"]
+position = Vector2(-150, -220)
+texture = ExtResource("19_iivbl")
+
+[node name="3" type="Sprite2D" parent="LivesAnim"]
+position = Vector2(-110, -220)
+texture = ExtResource("19_iivbl")
+
+[node name="LifeUsed" type="AudioStreamPlayer" parent="LivesAnim"]
+stream = ExtResource("22_7t8sx")
+volume_db = -25.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("26_fkdbe")
+autoplay = true
+
+[connection signal="animation_looped" from="Player/Wings" to="Player" method="_on_wings_animation_looped"]
+[connection signal="finished" from="Player/Explosion" to="." method="resetGame"]
+[connection signal="pressed" from="touch_button" to="Player" method="shoot"]
+[connection signal="released" from="touch_button" to="Player" method="resetShoot"]

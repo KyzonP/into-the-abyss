@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://chkn6wn5xoke5"]
+
+[ext_resource type="Shader" uid="uid://20hacd25j881" path="res://Shaders/River.gdshader" id="1_0xscc"]
+
+[resource]
+shader = ExtResource("1_0xscc")
+shader_parameter/transparency = 1.0
+shader_parameter/color0 = Color(0.7682317, 0, 0.022857293, 1)
+shader_parameter/color1 = Color(0.7529561, 0, 0.022462333, 1)
+shader_parameter/color2 = Color(0.7190408, 0, 0.020255826, 1)
+shader_parameter/color3 = Color(0.63851744, 0, 0.01555273, 1)
+shader_parameter/Direction = Vector2(0, 1)
+shader_parameter/Speed = 10.0
+shader_parameter/thresholds = PackedFloat32Array(0.6, 0.67, 0.75)
+shader_parameter/OCTAVE = 8
+shader_parameter/pixel_size = 1000
+shader_parameter/dithering = 2.5

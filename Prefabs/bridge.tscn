@@ -1,0 +1,79 @@
+[gd_scene load_steps=9 format=3 uid="uid://cbplnts0o5yx"]
+
+[ext_resource type="Script" uid="uid://cwu82m2lbvc4l" path="res://Scripts/bridge.gd" id="1_atq06"]
+[ext_resource type="Texture2D" uid="uid://cafxnya40novg" path="res://Assets/Terrain/BridgeFinal.png" id="2_2u1va"]
+[ext_resource type="Texture2D" uid="uid://cxpo657fikd6b" path="res://Assets/Terrain/BridgeDestroyedFinal.png" id="3_1llxy"]
+[ext_resource type="Material" uid="uid://mfy3x43ea2ne" path="res://Assets/Particles/explosionParticle.tres" id="4_1llxy"]
+[ext_resource type="Texture2D" uid="uid://dojbfxho8b702" path="res://Assets/Particles/Explosion.png" id="5_18jp5"]
+[ext_resource type="AudioStream" uid="uid://dnd1q80iwvg8j" path="res://Audio/Sound Effects/Explosion.wav" id="6_18jp5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v158k"]
+size = Vector2(150, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6uvib"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2u1va")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_1llxy")
+}],
+"loop": true,
+"name": &"destroyed",
+"speed": 5.0
+}]
+
+[node name="Bridge" type="Area2D" groups=["Bridge"]]
+collision_layer = 32
+script = ExtResource("1_atq06")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_v158k")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(7, -27)
+sprite_frames = SubResource("SpriteFrames_6uvib")
+animation = &"destroyed"
+autoplay = "default"
+
+[node name="Specific" type="CPUParticles2D" parent="."]
+material = ExtResource("4_1llxy")
+position = Vector2(0, -32)
+emitting = false
+amount = 64
+texture = ExtResource("5_18jp5")
+one_shot = true
+local_coords = true
+emission_shape = 4
+emission_points = PackedVector2Array(18, 11, 44, 26, -12, 24, -40, 29, -43, 6, -45, -19, -57, -36, -81, -42, 41, 8, 45, -27, 72, -21, 90, -46)
+emission_colors = PackedColorArray()
+gravity = Vector2(0, 0)
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="AllOver" type="CPUParticles2D" parent="."]
+material = ExtResource("4_1llxy")
+position = Vector2(0, -49.165)
+emitting = false
+amount = 64
+texture = ExtResource("5_18jp5")
+local_coords = true
+emission_shape = 1
+emission_sphere_radius = 86.77
+gravity = Vector2(0, 0)
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Explosion" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_18jp5")
+volume_db = -7.0
+pitch_scale = 0.75
+max_distance = 450.0
+
+[connection signal="finished" from="Specific" to="." method="_on_specific_finished"]
